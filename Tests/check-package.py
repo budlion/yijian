@@ -58,6 +58,21 @@ else:
         raise ValueError('Check the export compliance declaration for this offline build')
     if mac and info.get('LSApplicationCategoryType') != 'public.app-category.board-games':
         raise ValueError('Missing board game category in the Mac bundle')
+    if mac:
+        # CI builds unsigned bundles. Also check the actual signed permissions
+        # when testing the Mac app that will be installed.
+        source = plistlib.loads((root / 'Apple/YijianMac.entitlements').read_bytes())
+        grants = [('source', source)]
+        if (base / '_CodeSignature/CodeResources').is_file():
+            result = subprocess.check_output(['codesign', '-d', '--entitlements', '-', '--xml', package],
+                                             stderr=subprocess.PIPE)
+            if not result:
+                raise ValueError('Unable to read the signed Mac entitlements')
+            grants.append(('signature', plistlib.loads(result)))
+        for label, entitlements in grants:
+            for key in ('com.apple.security.app-sandbox', 'com.apple.security.network.client'):
+                if entitlements.get(key) is not True:
+                    raise ValueError(f'Missing Mac WebKit entitlement in {label}: {key}')
     binary = (base / 'MacOS' if mac else base) / info['CFBundleExecutable']
     if not os.access(binary, os.X_OK):
         raise ValueError(f'No executable {binary}')
