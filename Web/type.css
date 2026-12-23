@@ -1,0 +1,272 @@
+/* All four faces live in the app. Load only the ones a view actually uses. */
+@font-face{font-family:Carving;src:url(Carving.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Ink;src:url(Ink.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Folio;src:url(Folio.ttf) format('truetype');font-weight:200 800;font-display:swap}
+@font-face{font-family:Script;src:url(Script.ttf) format('truetype');font-weight:200 800;font-display:swap}
+
+:root{
+ --ink:#392217;--accent:#873d1e;
+ --ui:-apple-system,BlinkMacSystemFont,'PingFang SC',system-ui,sans-serif;
+ --numbers:Folio,Georgia,serif;
+ --label:clamp(14px,1.24vw,16px);
+ --caption:clamp(13px,1.14vw,15px);
+ --prose:clamp(16px,1.43vw,18px);
+ --title:clamp(26px,2.63vw,33px);
+ --name:clamp(20px,calc(1.14vw + 9px),24px)
+}
+[data-face=carving]{
+ --book:Folio,Carving,'Songti SC',serif;
+ --heading-weight:430;--title-space:.094em;--name-space:.086em;--size-adjust:1
+}
+[data-face=ink]{
+ --book:Script,Ink,'Kaiti SC',serif;
+ --heading-weight:455;--title-space:.073em;--name-space:.075em;--size-adjust:1.025
+}
+/* Keep Latin, notation and digits upright. Use the platform's CJK face when
+   PingFang isn't available. No bundled fonts required on the default board. */
+:root:not([data-face]),[data-face=plain]{
+ --numbers:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+ --book:var(--ui);--heading-weight:500;--title-space:.052em;--name-space:.05em;--size-adjust:.93
+}
+[data-face=plain]:lang(zh){
+ --ui:'PingFang SC',-apple-system,system-ui,'Noto Sans CJK SC',sans-serif;
+ --book:var(--ui)
+}
+:root:lang(en),[data-face]:lang(en){--title-space:-.008em;--name-space:.002em}
+body{font-kerning:normal;font-optical-sizing:auto}
+button,select{letter-spacing:.035em}
+h1,h2,h3,.shelf .entry,.primary,.fields .tab,.resumeRow,.takeback,.page .line span,.typeMenu button span{
+ font-family:var(--book);font-synthesis:none;font-weight:var(--heading-weight);
+ letter-spacing:var(--title-space);line-height:1.28
+}
+h2,.lessonDesk h2,dialog h2{font-size:calc(var(--title) * var(--size-adjust));text-wrap:balance}
+h2:lang(en),h3:lang(en){letter-spacing:var(--title-space)}
+header button,.options,.fields .dial,.shelf nav .tab,.materials .finish,.lessonActions button{
+ font-family:var(--ui);font-weight:400;font-size:var(--label);letter-spacing:.045em
+}
+:is(header button,.options,.fields .dial,.shelf nav .tab,.materials .finish,.lessonActions button):lang(en){letter-spacing:0}
+
+/* The mark keeps its own calligraphic strokes even in the sans text setting. */
+.shelf h1.wordmark{display:flex;align-items:center;gap:.055em;font-size:clamp(31px,3.16vw,39px);line-height:1}
+.wordmark:lang(zh) span{
+ display:block;width:2.53em;height:1.2em;background:url(signature.svg) left center/contain no-repeat;
+ color:transparent;white-space:nowrap;overflow:hidden
+}
+.wordmark i{display:block;width:.34em;aspect-ratio:32/52;background:url(seal.svg) center/contain no-repeat;margin-top:.22em}
+.shelf .wordmark:lang(en){font:440 clamp(34px,3.48vw,43px)/1 Script,Georgia,serif;letter-spacing:-.025em;gap:.23em}
+.wordmark:lang(en) i{margin:0 0 .1em}
+@media(forced-colors:active){.wordmark:lang(zh) span{color:CanvasText;background:none}.wordmark i{display:none}}
+
+.shelf .entry{
+ font-size:calc(var(--name) * var(--size-adjust));font-weight:400;
+ letter-spacing:var(--name-space);line-height:1.25
+}
+.shelf .entry[data-length="2"]:lang(zh){letter-spacing:calc(var(--name-space) + .045em)}
+.shelf .entry[data-length="3"]:lang(zh){letter-spacing:calc(var(--name-space) + .015em)}
+html:lang(en) .shelf .entry{font-size:calc((var(--name) - 1px) * var(--size-adjust));letter-spacing:var(--name-space);line-height:1.14;text-wrap:balance}
+/* Each row of the 2 × 4 atlas is twice as wide as it is tall.
+   Scale its artwork with the available row, independently of the caption. */
+.shelf .entry{container-type:size}
+.shelf .entry .sample{
+ width:min(56cqw,200cqh,272px);height:auto;aspect-ratio:2;flex:none;
+ max-width:none;max-height:none
+}
+html:lang(en) .shelf .entry .sample{width:min(49cqw,200cqh,272px);max-width:none}
+.shelf .entry>span{position:relative;top:.055em}
+[data-face=plain] .entry>span{top:0}
+.shelf .entry.on{color:var(--accent)}
+.shelf .entry.on:before{height:.8em;width:2px;top:50%;transform:translateY(-50%);background:#994721}
+.shelf nav .tab{font-size:clamp(15px,1.36vw,17px);letter-spacing:.1em;text-indent:.1em}
+.shelf nav .tab:lang(en){letter-spacing:0;text-indent:0}
+.shelf .tab.on,.materials .finish[aria-pressed=true],.fields .dial.on{font-weight:500;color:#713217}
+.shelf .tab.on:after{width:1.55em;left:50%;transform:translateX(-50%);height:1.5px}
+.hero header h2,.wide-notes h2{font-size:calc((var(--title) + 1px) * var(--size-adjust))}
+.hero .art.chess.studio{-webkit-mask-image:linear-gradient(black 93%,transparent);mask-image:linear-gradient(black 93%,transparent)}
+.materials .finish{font-size:var(--caption);gap:.65em;letter-spacing:.055em}
+.hero .materials{bottom:2.3%}
+.hero .materials .finish i{font-size:1.08em}
+.options{font-size:clamp(14px,1.32vw,17px);letter-spacing:.04em}
+.fields .tab,html:lang(en) .fields .tab,.resumeRow{font-size:calc(clamp(18px,1.8vw,22px) * var(--size-adjust))}
+.fields .tab.on{color:var(--accent);font-weight:var(--heading-weight)}
+.fields .dial{font-size:var(--label);line-height:1.36}
+.primary{font-size:calc(clamp(22px,2.3vw,28px) * var(--size-adjust));letter-spacing:.12em;text-indent:.12em}
+.primary:lang(en){font-size:calc(clamp(21px,2.17vw,27px) * var(--size-adjust));text-indent:0;letter-spacing:var(--title-space)}
+.resumeRow small{font-size:var(--caption);letter-spacing:.01em}
+
+/* Keep the moving clock and SAN in upright tabular figures across all styles. */
+.matchBar h2{font-size:calc(clamp(21px,1.97vw,25px) * var(--size-adjust))}
+#matchPanel h2{font-size:calc(clamp(23px,2.28vw,30px) * var(--size-adjust));font-weight:var(--heading-weight);letter-spacing:var(--title-space)}
+#matchPanel h3,.matchDesk .orbit h3{font-size:calc(clamp(18px,1.6vw,21px) * var(--size-adjust));font-weight:var(--heading-weight);letter-spacing:var(--title-space)}
+#matchPanel h3 small,#matchPanel .meta,#matchPanel .clock span,#matchPanel .tools button{
+ font-size:var(--caption);font-weight:450;letter-spacing:.032em;line-height:1.35
+}
+#matchPanel h3 small:lang(en),#matchPanel .meta:lang(en),#matchPanel .clock span:lang(en),#matchPanel .tools button:lang(en){letter-spacing:0}
+#matchPanel .clock b:not([data-tick]){
+ font-family:var(--numbers);font-weight:405;letter-spacing:.01em;
+ font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"tnum" 1;line-height:1;
+ font-size:clamp(24px,2.57vw,34px);padding-top:.11em
+}
+#matchPanel .clock b[data-tick]{font:500 1.24em/1.54 var(--ui);font-variant-numeric:tabular-nums}
+#matchPanel .scorebook button,.takeback,.lessonNo b{font-family:var(--numbers);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.008em}
+#matchPanel .scorebook button{font-size:clamp(17px,1.67vw,21px);padding-top:.14em;font-weight:410}
+#matchPanel .scorebook button[aria-current=true]{font-weight:525}
+#matchPanel .scorebook small{font-size:var(--caption);font-variant-numeric:tabular-nums}
+#matchPanel .scorebook button small{margin-top:-.14em}
+#matchPanel .opening p{font-size:var(--label)}
+.scorebook li>small{color:#795441;letter-spacing:.02em}
+#matchPanel .clock span,.mini{font-variant-numeric:tabular-nums}
+.matchDesk .orbit .finish{font-size:13px}
+.go-stats,.meta,.line small,.missTag{font-family:var(--ui);font-variant-numeric:tabular-nums}
+
+/* Reading and controls are deliberately quieter than the game headings. */
+dialog header{gap:12px}
+dialog h2{font-size:calc(clamp(23px,2.25vw,28px) * var(--size-adjust))}
+dialog .line,.go-settings label,.page .line,.lessonDesk .teach p,dialog p,.wide-notes p{
+ font-size:var(--prose);font-weight:400;letter-spacing:.025em
+}
+dialog .line{padding:.84em 0;min-height:48px}
+dialog .line small,.page .line small{font-size:var(--label);letter-spacing:.01em}
+dialog p,.lessonDesk .teach p,.wide-notes p{line-height:1.85;color:#4d301f}
+dialog p:lang(en),.lessonDesk .teach p:lang(en),.wide-notes p:lang(en){letter-spacing:0;line-height:1.6}
+.page .line span{font-size:calc(1.17em * var(--size-adjust));letter-spacing:var(--name-space)}
+.page>section{margin:0 auto auto;width:100%;max-width:900px}
+.page h3{
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:calc(1.34em * var(--size-adjust));padding-block:.5em;border-bottom:1px solid var(--edge)
+}
+.page h3 small{font:400 var(--label)/1.3 var(--ui);font-variant-numeric:tabular-nums}
+.page .line{gap:12px}
+@media(max-width:480px){
+ .library .line{flex-direction:column;align-items:start;gap:.25em}
+}
+.page .line small{flex:none;letter-spacing:0}
+.page .syllabus .line span{display:flex;align-items:baseline}
+.syllabus .line small svg{width:1em;height:1em;stroke-width:1.7}
+.syllabus b{font:375 1em/1 var(--numbers);font-variant-numeric:tabular-nums;color:#8a4224;min-width:2.6em;letter-spacing:.01em}
+.page .meta{font-size:var(--label);margin-top:2em;line-height:1.8;letter-spacing:.02em}
+.lessonDesk .teach .clue,.lessonDesk .teach strong{font-size:var(--label)}
+.lessonNo b{font-size:2.15em;font-weight:365}
+.lessonActions{font-size:var(--label)}
+.exhibit .tab{font-size:var(--prose)}
+.typeMenu button{
+ width:100%;display:grid;grid-template-columns:4em 1fr 1.1em;align-items:center;gap:.7em;
+ padding:1em 0;min-height:68px;border-top:1px solid var(--edge);text-align:left
+}
+.typeMenu button small{font-size:var(--label);letter-spacing:.05em}
+.typeMenu button span{font-size:calc(var(--name) * var(--size-adjust));letter-spacing:var(--name-space)}
+.typeMenu button svg{visibility:hidden;width:1.08em;height:1.08em;stroke-width:1.9}
+.typeMenu button[aria-pressed=true] svg{visibility:visible}
+.typeMenu button[aria-pressed=true],.typeMenu button[aria-pressed=true] small{color:var(--accent)}
+@media(min-width:761px) and (max-width:950px) and (orientation:landscape){
+ .shelf .entry{font-size:calc(19px * var(--size-adjust))}
+ .lessonActions button{font-size:13px}
+}
+@media(max-height:700px),(max-width:760px){
+ .materials .finish{font-size:13px;letter-spacing:.02em}
+ .hero .materials{bottom:1%}
+ .shelf h1.wordmark{font-size:30px}
+}
+@media(orientation:portrait),(max-width:760px){
+ #matchPanel h2{font-size:calc(22px * var(--size-adjust))}
+ #matchPanel .clock b:not([data-tick]){font-size:26px}
+ .lessonNo b{font-size:1.55em}
+}
+@media(max-width:600px),(max-height:650px) and (max-width:760px){
+ .matchBar h2{font-size:calc(17px * var(--size-adjust))}
+ .matchBar h2:lang(en){font-size:calc(16px * var(--size-adjust));white-space:normal;line-height:1.07}
+ #matchPanel .meta,#matchPanel .clock span{font-size:12px}
+ #matchPanel h2{font-size:calc(17px * var(--size-adjust))}
+ #matchPanel .clock b:not([data-tick]){font-size:19px}
+ #matchPanel .clock b[data-tick]{font-size:13px}
+ #matchPanel .scorebook button{font-size:16px}
+ #matchPanel .scorebook small{font-size:12px}
+ #matchPanel .tools button{font-size:12px}
+ .lessonDesk h2{font-size:calc(21px * var(--size-adjust))}
+ .lessonDesk .teach p{font-size:15px}
+ .materials .finish{font-size:12px}
+ .primary{margin-left:4%}
+ .fields .tab:lang(zh){font-size:calc(16px * var(--size-adjust))}
+ html:lang(en) .fields .tab{font:450 14px/1.24 var(--ui)}
+ .options{gap:5px;font-size:13px}
+ .typeMenu button{grid-template-columns:3.65em 1fr 1.1em;gap:.35em}
+ .typeMenu button span{font-size:calc(18px * var(--size-adjust))}
+}
+@media(max-width:365px){
+ .fields .tab:lang(zh){font-size:14px}
+ .fields .dial,.options,.options button{font-size:12px}
+ .matchBar h2{max-width:32%}
+}
+
+@media(orientation:portrait) and (min-width:650px){
+ .shelf{--name:clamp(21px,2.8vw,26px)}
+ .shelf h1.wordmark{font-size:clamp(33px,4.2vw,40px)}
+ .shelf .entry{gap:.38em}
+ .shelf .entry .sample,html:lang(en) .shelf .entry .sample{
+   width:min(83cqw,134cqh,304px);margin:0
+ }
+ .shelf .entry>span{top:0;text-align:center}
+}
+@media(max-width:365px){
+ .shelf .entry .sample{width:min(50cqw,200cqh)}
+ .page .line span{font-size:calc(1.04em * var(--size-adjust))}
+ .syllabus b{min-width:2em}
+}
+
+/* The default: use the same cuts and measures from the shelf through play.
+   Keep a fixed advance for every turn and for the two score columns. */
+html[data-face=plain]{
+ --name:clamp(19px,calc(.94vw + 10px),24px);
+ --display:clamp(25px,2.5vw,34px)
+}
+[data-face=plain] .shelf h1.wordmark:lang(zh){font-size:clamp(30px,2.88vw,37px)}
+[data-face=plain] .shelf .entry:not(.on){color:#493124}
+[data-face=plain] .shelf .entry.on{font-weight:500}
+[data-face=plain] :is(.hero,.page,.wide-notes) header h2{
+ font-size:var(--display);font-weight:400;line-height:1.22;letter-spacing:.09em
+}
+[data-face=plain] :is(.hero,.page,.wide-notes) header h2[data-length="2"]:lang(zh){letter-spacing:.14em}
+[data-face=plain] :is(.hero,.page,.wide-notes) header h2:lang(en){font-weight:500;letter-spacing:-.016em}
+[data-face=plain] .fields .modes .tab:not(.on),[data-face=plain] .page .line span,
+[data-face=plain] .resumeRow{font-weight:400}
+[data-face=plain] .fields .modes .tab.on{font-weight:500}
+[data-face=plain] .fields .modes .tab:lang(zh){font-size:clamp(14px,2.72cqw,18px);letter-spacing:.035em}
+[data-face=plain] .controlDeck .primary:lang(zh){
+ font-size:calc(var(--diameter) * .217);font-weight:500;line-height:1.25;letter-spacing:.125em;text-indent:.125em
+}
+[data-face=plain] .controlDeck .primary[data-length="3"]:lang(zh){
+ font-size:calc(var(--diameter) * .192);letter-spacing:.04em;text-indent:.04em
+}
+[data-face=plain] .controlDeck .primary:lang(en){font-size:calc(var(--diameter) * .213);letter-spacing:0;text-indent:0}
+[data-face=plain] .hero .finish:lang(zh){letter-spacing:.03em}
+[data-face=plain] .page .line span{font-size:1.08em}
+[data-face=plain] .page h3{font-size:1.18em}
+[data-face=plain] .syllabus b{font-size:.9em;min-width:2.9em;font-weight:400}
+[data-face=plain] .lessonNo b{font-weight:400;letter-spacing:-.022em}
+[data-face=plain] .lessonDesk .teach p,[data-face=plain] dialog p{letter-spacing:.012em;line-height:1.74}
+[data-face=plain] .lessonDesk .teach p:lang(en),[data-face=plain] dialog p:lang(en){letter-spacing:0;line-height:1.55}
+
+[data-face=plain] #matchPanel h2:lang(zh){font-weight:400;letter-spacing:.066em}
+[data-face=plain] #matchPanel .clock b:not([data-tick]){
+ font-weight:400;letter-spacing:-.012em;padding-top:0;line-height:1.12
+}
+[data-face=plain] #matchPanel .scorebook button{font-weight:400;letter-spacing:0;padding-top:0}
+[data-face=plain] #matchPanel .scorebook button[aria-current=true]{font-weight:500}
+[data-face=plain] #matchPanel .scorebook button small{margin-top:0}
+[data-face=plain] #matchPanel :is(.meta,.clock span,h3 small,.tools button){font-weight:400}
+[data-face=plain] #matchPanel .turn span{font-weight:500}
+@media(min-width:761px) and (orientation:landscape){
+ [data-face=plain] #matchPanel .clock b:not([data-tick]){font-size:clamp(23px,2.32vw,31px)}
+ [data-face=plain] #matchPanel .scorebook button{font-size:clamp(16px,1.5vw,20px)}
+ [data-face=plain] #matchPanel h3{font-size:clamp(16px,1.52vw,19px)}
+}
+@media(orientation:portrait) and (min-width:650px){
+ html[data-face=plain]{--display:clamp(28px,3.6vw,35px)}
+ [data-face=plain] .shelf h1.wordmark:lang(zh){font-size:clamp(33px,4.2vw,40px)}
+}
+@media(max-width:600px){
+ html[data-face=plain]{--display:clamp(20px,5.8vw,24px)}
+ [data-face=plain] .hero header h2:lang(en){font-size:20px}
+}
+@container (max-width:556px){
+ [data-face=plain] .fields .modes .tab:lang(zh){font-size:clamp(14px,4.25cqw,16px)}
+}

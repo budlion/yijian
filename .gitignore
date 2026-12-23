@@ -1,0 +1,31 @@
+# Local build, test & IDE state
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+.gradle/
+local.properties
+node_modules/
+playwright-report/
+test-results/
+__pycache__/
+
+# Packages and local signing material
+*.app/
+*.dSYM/
+*.xcarchive/
+*.ipa
+*.apk
+*.aab
+*.zip
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.pem
+*.key
+.env
+.env.*

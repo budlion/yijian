@@ -1,0 +1,395 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06516D9C1A70986ADBD6FFA0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6C1B416CDE1D34DC0F25332 /* Assets.xcassets */; };
+		2DB1564052400EE2CA5976AD /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 816DCF63A02F3A612EC5E178 /* App.swift */; };
+		36DB6DB04E61225DB1D913FB /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 529034FD8A4CDA426991B607 /* Web */; };
+		3EA665F28049FB859188FED6 /* MatchToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9E1BD5295B81057296F17EA /* MatchToolbar.swift */; };
+		5B705657101C5FB08A18032F /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 529034FD8A4CDA426991B607 /* Web */; };
+		C0125EF4EA11F06839045510 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 816DCF63A02F3A612EC5E178 /* App.swift */; };
+		C4E73A0AB4C1979335690B15 /* App.icns in Resources */ = {isa = PBXBuildFile; fileRef = 240487BB624CCD09329CE228 /* App.icns */; };
+		EA208E9713BCB0EFE28C9E52 /* MatchToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9E1BD5295B81057296F17EA /* MatchToolbar.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		240487BB624CCD09329CE228 /* App.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = App.icns; sourceTree = "<group>"; };
+		529034FD8A4CDA426991B607 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = SOURCE_ROOT; };
+		5441FCBF13D334E9213D75CF /* YijianPad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = YijianPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		77BF5EBA68856F168A0E66D6 /* YijianMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YijianMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		816DCF63A02F3A612EC5E178 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		C9E1BD5295B81057296F17EA /* MatchToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchToolbar.swift; sourceTree = "<group>"; };
+		D6C1B416CDE1D34DC0F25332 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		4E0D8AFC6B027436FD062869 /* Apple */ = {
+			isa = PBXGroup;
+			children = (
+				816DCF63A02F3A612EC5E178 /* App.swift */,
+				C9E1BD5295B81057296F17EA /* MatchToolbar.swift */,
+			);
+			path = Apple;
+			sourceTree = "<group>";
+		};
+		682B4ECE0A834A1C878363FA = {
+			isa = PBXGroup;
+			children = (
+				240487BB624CCD09329CE228 /* App.icns */,
+				D6C1B416CDE1D34DC0F25332 /* Assets.xcassets */,
+				529034FD8A4CDA426991B607 /* Web */,
+				4E0D8AFC6B027436FD062869 /* Apple */,
+				F83DA9975289F95ABC5380B9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F83DA9975289F95ABC5380B9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				77BF5EBA68856F168A0E66D6 /* YijianMac.app */,
+				5441FCBF13D334E9213D75CF /* YijianPad.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2D04084E4210F193D7C64D91 /* YijianPad */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F53F2C823F46E08DC0B08638 /* Build configuration list for PBXNativeTarget "YijianPad" */;
+			buildPhases = (
+				8582803D04E58806F51DDC93 /* Sources */,
+				EE580492A2CD33D62E17D083 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YijianPad;
+			packageProductDependencies = (
+			);
+			productName = YijianPad;
+			productReference = 5441FCBF13D334E9213D75CF /* YijianPad.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3DC2B9C868C2165D6BA84A70 /* YijianMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 31F4C11AAC36BB6392085B70 /* Build configuration list for PBXNativeTarget "YijianMac" */;
+			buildPhases = (
+				C9FAF95E8A0E6498EED0292D /* Sources */,
+				FDB0D261738A83F7C2A549BA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YijianMac;
+			packageProductDependencies = (
+			);
+			productName = YijianMac;
+			productReference = 77BF5EBA68856F168A0E66D6 /* YijianMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		25CDC0E3DF35F73046E9523C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 33EDDC755168635D6B0905AB /* Build configuration list for PBXProject "Yijian" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 682B4ECE0A834A1C878363FA;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F83DA9975289F95ABC5380B9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3DC2B9C868C2165D6BA84A70 /* YijianMac */,
+				2D04084E4210F193D7C64D91 /* YijianPad */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EE580492A2CD33D62E17D083 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				06516D9C1A70986ADBD6FFA0 /* Assets.xcassets in Resources */,
+				5B705657101C5FB08A18032F /* Web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FDB0D261738A83F7C2A549BA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C4E73A0AB4C1979335690B15 /* App.icns in Resources */,
+				36DB6DB04E61225DB1D913FB /* Web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8582803D04E58806F51DDC93 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0125EF4EA11F06839045510 /* App.swift in Sources */,
+				EA208E9713BCB0EFE28C9E52 /* MatchToolbar.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C9FAF95E8A0E6498EED0292D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2DB1564052400EE2CA5976AD /* App.swift in Sources */,
+				3EA665F28049FB859188FED6 /* MatchToolbar.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2D12826ECDFA32F22EE81ECD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		526E179ECF8DA4C0FE579686 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Mac-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		5B3F3E6199E27AEF198F173D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Mac-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		617929F4136946E8C0BEB249 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		90897A0EE6F28BF7C4DF2D5A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 14;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "弈间";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.6.3;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = studio.yijian.offline;
+				PRODUCT_NAME = "弈间";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E324341297E5D4D90508B532 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 14;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "弈间";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.6.3;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = studio.yijian.offline;
+				PRODUCT_NAME = "弈间";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		31F4C11AAC36BB6392085B70 /* Build configuration list for PBXNativeTarget "YijianMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				526E179ECF8DA4C0FE579686 /* Debug */,
+				5B3F3E6199E27AEF198F173D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		33EDDC755168635D6B0905AB /* Build configuration list for PBXProject "Yijian" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E324341297E5D4D90508B532 /* Debug */,
+				90897A0EE6F28BF7C4DF2D5A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F53F2C823F46E08DC0B08638 /* Build configuration list for PBXNativeTarget "YijianPad" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2D12826ECDFA32F22EE81ECD /* Debug */,
+				617929F4136946E8C0BEB249 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 25CDC0E3DF35F73046E9523C /* Project object */;
+}

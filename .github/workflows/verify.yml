@@ -1,0 +1,79 @@
+name: Verify
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    name: Game rules and offline AI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Validate game scripts and run engine tests
+        run: |
+          for script in Web/*.js Tests/*.js Tests/*.cjs; do node --check "$script"; done
+          npm test
+
+  browser:
+    name: Gameplay and bilingual interface
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install test dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          google-chrome --version
+      - name: Run Chrome with isolated data stores
+        run: npm run test:ui
+
+  apple:
+    name: macOS and iOS builds
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Compile and verify Mac, simulator and device packages
+        run: bash Tests/build-apple.sh "$RUNNER_TEMP/YijianDerived"
+
+  android:
+    name: Android debug package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Prepare Android SDK
+        run: |
+          if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" || ! -x "$ANDROID_HOME/build-tools/35.0.0/d8" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          fi
+      - name: Build with an ephemeral debug key and verify the APK
+        run: |
+          bash Android/build.sh "$RUNNER_TEMP/YijianAndroid"
+          python3 Tests/check-package.py "$RUNNER_TEMP/YijianAndroid/Yijian-debug.apk"

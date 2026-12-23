@@ -1,0 +1,11 @@
+{
+  "name": "yijian-tests",
+  "private": true,
+  "scripts": {
+    "test": "node Tests/rules.cjs && node Tests/go-test.cjs",
+    "test:ui": "node Tests/shelf.cjs && node Tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}
