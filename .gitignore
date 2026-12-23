@@ -17,6 +17,9 @@ __pycache__/
 *.dSYM/
 *.xcarchive/
 *.ipa
+*.pkg
+*.p8
+*.xcdistributionlogs/
 *.apk
 *.aab
 *.zip

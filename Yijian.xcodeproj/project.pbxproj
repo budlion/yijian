@@ -23,6 +23,7 @@
 		5441FCBF13D334E9213D75CF /* YijianPad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = YijianPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		77BF5EBA68856F168A0E66D6 /* YijianMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YijianMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		816DCF63A02F3A612EC5E178 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		BC5C908C427F00C9D9A4D3D3 /* YijianMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = YijianMac.entitlements; sourceTree = "<group>"; };
 		C9E1BD5295B81057296F17EA /* MatchToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchToolbar.swift; sourceTree = "<group>"; };
 		D6C1B416CDE1D34DC0F25332 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -33,6 +34,7 @@
 			children = (
 				816DCF63A02F3A612EC5E178 /* App.swift */,
 				C9E1BD5295B81057296F17EA /* MatchToolbar.swift */,
+				BC5C908C427F00C9D9A4D3D3 /* YijianMac.entitlements */,
 			);
 			path = Apple;
 			sourceTree = "<group>";
@@ -190,7 +192,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Apple/YijianMac.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "Mac-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -204,7 +209,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Apple/YijianMac.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "Mac-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -278,6 +286,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "弈间";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 0.6.3;
@@ -345,6 +354,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "弈间";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 0.6.3;

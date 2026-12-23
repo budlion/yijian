@@ -54,6 +54,10 @@ else:
     base = package / 'Contents' if mac else package
     resources = base / 'Resources' if mac else base
     info = plistlib.loads((base / 'Info.plist').read_bytes())
+    if info.get('ITSAppUsesNonExemptEncryption') is not False:
+        raise ValueError('Check the export compliance declaration for this offline build')
+    if mac and info.get('LSApplicationCategoryType') != 'public.app-category.board-games':
+        raise ValueError('Missing board game category in the Mac bundle')
     binary = (base / 'MacOS' if mac else base) / info['CFBundleExecutable']
     if not os.access(binary, os.X_OK):
         raise ValueError(f'No executable {binary}')

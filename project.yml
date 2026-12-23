@@ -11,6 +11,7 @@ settings:
   MARKETING_VERSION: 0.6.3
   CURRENT_PROJECT_VERSION: 14
   INFOPLIST_KEY_CFBundleDisplayName: 弈间
+  INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
 targets:
   YijianMac:
     type: application
@@ -22,6 +23,9 @@ targets:
       - App.icns
     settings:
       INFOPLIST_FILE: Mac-Info.plist
+      ENABLE_APP_SANDBOX: YES
+      ENABLE_HARDENED_RUNTIME: YES
+      CODE_SIGN_ENTITLEMENTS: Apple/YijianMac.entitlements
   YijianPad:
     type: application
     platform: iOS
