@@ -82,7 +82,10 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict')
  await p.locator('[data-pose=middle]').click()
  await p.waitForSelector('[data-pose=middle][aria-pressed=true]')
  await p.evaluate(()=>Model.turnView('plus'))
- await p.waitForTimeout(670)
+ // turnView commits zoom on the final rendered frame. SwiftShader can
+ // pause longer than the nominal duration while compiling materials.
+ await p.waitForFunction(()=>Math.abs(db.zoom-1.14)<.001)
+ assert.equal(await p.locator('.presets button').count(),Object.keys(await p.evaluate(()=>Model.presets)).length)
  assert.equal(await p.locator('[data-pose][aria-pressed=true]').count(),0)
  await p.locator('.orbit .dismiss').click()
  const at=await where('.grip')
