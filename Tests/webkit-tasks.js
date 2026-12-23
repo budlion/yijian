@@ -19,16 +19,25 @@
   setFinish(2);setFinish(1);setFinish(0)
   pick(52);pick(36)
   const next=legalMoves(current())[0].from
-  await wait(70);pick(next)
-  check(moving?.choice===next&&rec.clock[1]===0,'early selection or clock')
+  // Sample the live move before yielding. With a software GPU a fixed sleep
+  // can resume after landing. Advance the clock input, never the animation.
+  check(moving&&cursor===1,'missing flight after e4')
+  tick-=70
+  updateClock()
+  pick(next)
+  check(moving.choice===next,'early selection was not queued')
+  check(rec.clock[1]===0,'opponent charged during flight: '+rec.clock[1])
   await until(()=>!moving)
   check(selected===next&&cursor===1,'preselect must not play')
+  await until(()=>rec.clock[1]>0)
   await wait(670)
   check(three&&chessFinish()===0&&selected===next&&cursor===1&&rec.clock[1]>0,'late swap clobbered board')
   ok.push('swap + move + preselect')
   Model.turnView('reset');await wait(430)
-  Model.turnView('flip');await wait(164);Model.turnView('flip');await wait(760)
-  check(Math.abs(db.yaw+8)<.05,'flip twice '+db.yaw)
+  Model.turnView('flip');await wait(164);Model.turnView('flip')
+  // The starting yaw is already -8. Wait for the final save, not that stale value.
+  db.yaw=null
+  await until(()=>db.yaw!==null&&Math.abs(db.yaw+8)<.05,6500)
   ok.push('camera')
   kind='star';start({...pref(),mode:1,time:10});db.still=true
   let jump
@@ -41,8 +50,11 @@
   db.still=false
   pick(jump.from);pick(jump.to)
   const turn=current().t===1?0:1,before=rec.clock[turn],candidate=legalMoves(current())[0].from
-  await wait(380);pick(candidate)
-  check(moving&&rec.clock[turn]===before,'charged while jumping')
+  check(moving,'missing jump animation')
+  tick-=380
+  updateClock()
+  pick(candidate)
+  check(moving.choice===candidate&&rec.clock[turn]===before,'selection or clock during jump')
   await until(()=>!moving)
   check(selected===candidate,'lost next player selection')
   ok.push('triple jump')
