@@ -253,14 +253,14 @@
 /* The clock and hands remain stationary while the glass changes sides. */
 @supports selector(:has(*)){
  #matchPanel .playInfo>.row{position:relative;isolation:isolate;background:#9450130e}
- #matchPanel .playInfo>.row:before{
+ #matchPanel .playInfo>.row:not(.roster):before{
   content:'';position:absolute;z-index:-1;inset:4px auto 4px 4px;width:calc(50% - 4px);
   background:linear-gradient(150deg,#fffdf5da,#ffeacd8a);
   box-shadow:inset 0 1px #fff,0 1px 2px #632c0e38,0 3px 9px #64310f14;
   border-radius:1.04em;transition:transform .17s var(--soft);pointer-events:none
  }
  #matchPanel .playInfo>.row:has(>.turn:last-child):before{transform:translateX(100%)}
- #matchPanel .clock.turn{box-shadow:none;background:none}
+ #matchPanel .row:not(.roster) .clock.turn{box-shadow:none;background:none}
 }
 #matchPanel .clock{transition:color .16s}
 #matchPanel .grip:before{transition:transform .18s var(--soft),background-color .14s}
@@ -282,4 +282,106 @@
  .controlDeck .options:has(>.choice:nth-child(3))>.choice{font-size:12px;gap:3px}
  .controlDeck .options:has(>.choice:nth-child(3))>.choice:lang(en){font-size:11.5px}
  .controlDeck .options:has(>.choice:nth-child(3)) .choice span{white-space:normal;text-align:center}
+}
+
+/* Chinese Checkers uses the same frosted glass colors on the shelf, board and clocks. */
+[data-marble="1"]{--crown:#ffe1ac;--body:#ebab49;--bounce:#fff2c3;--halo:#ffcc70}
+[data-marble="-1"]{--crown:#e2e6ed;--body:#a7b1bf;--bounce:#f6fbff;--halo:#c5e3ff}
+[data-marble="2"]{--crown:#a6d2bb;--body:#449678;--bounce:#d5f7dd;--halo:#82d7ac}
+[data-marble="-2"]{--crown:#d9bce5;--body:#a374b8;--bounce:#fbe6ff;--halo:#e0b2ef}
+[data-marble="3"]{--crown:#ffc6ad;--body:#de7459;--bounce:#ffdfd3;--halo:#ff9076}
+[data-marble="-3"]{--crown:#96beef;--body:#496db0;--bounce:#c1dfff;--halo:#82b4f9}
+.surface.star .piece[data-marble],.previewBeads i:after,.orderLine i,#matchPanel .clock[data-marble]>span:before,.mini [data-marble]:before{
+ background:url(frost.png) center/125px 125px,
+  radial-gradient(ellipse 24% 20% at 25% 17%,#fffa,transparent 82%),
+  radial-gradient(ellipse 77% 68% at 81% 99%,var(--bounce) 5%,transparent 91%),
+  radial-gradient(ellipse at 33% 53%,var(--body),var(--crown) 87%);
+ border-radius:50%
+}
+.surface.star .piece[data-marble]{--cast:color-mix(in srgb,var(--halo) 76%,transparent);
+ box-shadow:inset 0 .02em .04em #fff7,inset -.015em -.018em .022em #fffb,.03em .1em .12em -.07em var(--cast),.06em .11em .1em -.04em #632c0f73,.15em .14em .18em -.035em #66391652}
+.star[data-turn="1"] .camp-1:before,.star[data-turn="-1"] .camp1:before,
+.star[data-turn="2"] .camp-2:before,.star[data-turn="-2"] .camp2:before,
+.star[data-turn="3"] .camp-3:before,.star[data-turn="-3"] .camp3:before{outline:1px solid #90562e88;outline-offset:1px}
+.previewBeads{
+ --size:min(32cqw,41cqh,285px);
+ position:absolute;inset:60px 0 72px;display:flex;align-items:center;justify-content:center;
+ pointer-events:none;gap:calc(var(--size) * .048)
+}
+.previewBeads i{position:relative;width:var(--size);aspect-ratio:1;font-size:var(--size)}
+.previewBeads i:after{
+ content:'';position:absolute;inset:0;
+ box-shadow:inset .004em .008em .012em #fff6,inset -.006em -.008em .011em #fffa,0 .13em .1em -.107em var(--halo)
+}
+.previewBeads i:before{content:'';position:absolute;inset:81% -26% -18% -14%;
+ background:radial-gradient(ellipse at 45% 51%,#6a330888 4%,#85461440 40%,transparent 71%);filter:blur(.035em)}
+.previewBeads{isolation:isolate}
+.previewBeads:not([data-count="2"]){
+ --ring:min(26cqw,calc((100cqh - 164px) / 3.6),175px);
+ --size:min(calc(var(--ring) * .96),160px);
+}
+.previewBeads:not([data-count="2"]) i{position:absolute;translate:var(--x) var(--y)}
+.previewBeads [data-marble="1"]{--x:0%;--y:108%}
+.previewBeads [data-marble="-1"]{--x:0%;--y:-108%}
+.previewBeads [data-marble="2"]{--x:-93.5%;--y:-54%}
+.previewBeads [data-marble="-2"]{--x:93.5%;--y:54%}
+.previewBeads [data-marble="3"]{--x:93.5%;--y:-54%}
+.previewBeads [data-marble="-3"]{--x:-93.5%;--y:54%}
+.previewBeads[data-count="3"] i{top:calc(50% - .77em)}
+@container (max-height:370px){
+ .hero .previewBeads:not([data-count="2"]) i{position:relative;translate:none;top:auto}
+ .hero .previewBeads:not([data-count="2"]){--size:min(13.5cqw,32cqh)}
+}
+.playerPicker{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.3vw,26px);color:#693e24;font:500 var(--label)/1.2 var(--ui)}
+.hero .playerPicker{position:absolute;inset:auto 0 clamp(16px,4.8cqh,52px)}
+.seatTrack{display:flex;gap:3px;padding:3px;border-radius:30px;background:#a85e231a;box-shadow:inset 0 1px 3px #73350642,0 1px 1px #fffb}
+.seatTrack button{border-radius:50%;width:clamp(44px,6.5cqw,54px);height:clamp(44px,6.5cqw,54px);font:500 clamp(17px,2.7cqw,22px)/1 var(--numbers);padding-top:.1em;font-variant-numeric:tabular-nums}
+.seatTrack button[aria-pressed=true]{
+ color:#fff9f0;background:linear-gradient(155deg,#a05a32,#683218);
+ box-shadow:inset 0 1px 1px #f6b17c,0 1px #6f2e0f,0 3px 6px #57260952
+}
+.seatTrack button:focus-visible{outline-offset:1px}
+.seatTrack button[data-players="0"]{font:500 14px var(--ui);padding-top:0}
+.library .playerPicker{justify-content:start;margin:5px 0 14px}
+.rail.orderLine{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.25cqw,13px);height:50px;cursor:default;font:450 var(--label) var(--ui);color:#694429}
+.rail.orderLine:before{display:none}
+.orderLine i{width:clamp(13px,2.5cqw,20px);aspect-ratio:1;box-shadow:inset 0 1px 1px #fff9,0 2px 3px #65311057}
+.orderLine span{margin-right:3px}
+@container (max-height:320px){
+ .hero .playerPicker{bottom:7px}
+ .previewBeads i{max-width:34cqh}
+}
+@container (max-width:394px){
+ .rail.orderLine{font-size:12px}
+ .fields:has(.orderLine) .modes .tab:lang(en){font-size:12px}
+}
+#matchPanel .playInfo>.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:3px;margin:0}
+#matchPanel .playInfo>.roster[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#matchPanel .roster .clock{gap:4px;padding:9px 0;border-radius:14px}
+#matchPanel .roster .clock span{font-size:12px;gap:4px}
+#matchPanel .roster .clock b:not([data-tick]){font-size:clamp(17px,1.8vw,23px);line-height:1}
+@media(max-width:999px),(max-height:730px){
+ #matchPanel .roster .clock{padding:6px 0}
+ #matchPanel .roster .clock span{font-size:11px}
+}
+@media(orientation:portrait),(max-width:760px){
+ #matchPanel .playInfo>.roster{align-self:center}
+ #matchPanel .roster .clock{padding:5px 0;gap:3px}
+ #matchPanel .roster .clock b:not([data-tick]){font-size:16px}
+}
+@media(max-width:600px),(max-height:650px) and (max-width:760px){
+ #matchPanel .playInfo>.roster{flex-basis:100%}
+ #matchPanel .roster .clock{flex-direction:row;padding:6px 0}
+ #matchPanel .roster .clock b:not([data-tick]){font-size:14px}
+ #matchPanel:has(.roster) .playInfo{height:auto;min-height:calc(100% - 24px)}
+ #matchPanel:has(.roster) .scorebook{height:37px}
+ #matchPanel:has(.roster) h2{font-size:15px}
+ #matchPanel:has(.roster) .meta{font-size:11px}
+ .surface.star .piece[data-marble]{background-size:96px,auto,auto,auto}
+}
+@media(max-width:370px){
+ #matchPanel .roster .clock span{font-size:10px;gap:2px}
+ #matchPanel .roster .clock b:not([data-tick]){font-size:12px}
+ #matchPanel .roster .clock{gap:2px;padding-block:4px}
+ #matchPanel:has(.roster) .tools button{min-height:37px}
 }

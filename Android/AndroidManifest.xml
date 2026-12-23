@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.yijian.offline">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
-  <application android:icon="@drawable/icon" android:label="弈间" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+  <application android:icon="@drawable/icon" android:label="Yijian" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
     <activity android:name=".BoardActivity" android:exported="true" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>

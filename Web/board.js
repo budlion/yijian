@@ -11,7 +11,7 @@ function token(k,v){
  }
  if(!v)return ''
  const side=v>0?'plus':'minus'
- return '<span class="piece '+k+' '+side+'">'+(k==='chess'?' ♟♞♝♜♛♚'[Math.abs(v)]:k==='draught'&&Math.abs(v)===2?'♛':pieceName(k,v))+'</span>'
+ return '<span class="piece '+k+' '+side+'"'+(k==='star'?' data-marble="'+v+'"':'')+'>'+(k==='chess'?' ♟♞♝♜♛♚'[Math.abs(v)]:k==='draught'&&Math.abs(v)===2?'♛':pieceName(k,v))+'</span>'
 }
 // One observer and one set of hit targets per mounted board. The game and
 // study views share this renderer, but provide their own current callbacks.
@@ -19,7 +19,7 @@ const flatBoards=new WeakMap()
 function drawBoard(el,s,pick,sel=-1,targets=[],flip=false,dead=[],mark=-1){
  const {w,h,b,kind:k}=s, star=k==='star',sq=['chess','draught','rev'].includes(k),xq=k==='xq', ax=star?.5:1,ay=star?Math.sqrt(3)/2:1,
  W=(w-1)*ax+1.28,H=(h-1)*ay+1.28,dx=.64
- const key=[k,w,h,!!flip].join('/')
+ const key=[k,w,h,!!flip,s.players||2].join('/')
  const prev=flatBoards.get(el)
  if(prev?.key===key&&prev.surface.parentNode===el){
   prev.update(s,pick,sel,targets,dead,mark)
@@ -28,7 +28,7 @@ function drawBoard(el,s,pick,sel=-1,targets=[],flip=false,dead=[],mark=-1){
  prev?.dispose()
  const base=[],dots=[],nodes=[],flags=[],values=[]
  const stars=w===9?[2,6]:w===13?[3,9]:[3,9,15]
- const label=(i,v)=>(i%w+1)+'列'+(Math.floor(i/w)+1)+'行 '+(v?(v>0?'先手':'后手')+pieceName(k,v):'空位')
+ const label=(i,v)=>(i%w+1)+'列'+(Math.floor(i/w)+1)+'行 '+(v?(star?Engine.starColors[v]+'方':v>0?'先手':'后手')+pieceName(k,v):'空位')
  const content=(i,v)=>token(k,v)+(dots[i]&&!v?'<small></small>':'')
  let lines='',cells=''
  const line=(x,y,X,Y)=>lines+='<path d="M'+(x+dx)+' '+(y+dx)+'L'+(X+dx)+' '+(Y+dx)+'"/>'
@@ -51,6 +51,10 @@ function drawBoard(el,s,pick,sel=-1,targets=[],flip=false,dead=[],mark=-1){
    const store=k==='kala'&&(i===0||i===15)
    dots[i]=k==='five'&&((x===3||x===w-4)&&(y===3||y===h-4)||x===y&&x===(w-1)/2)||k==='go'&&(stars.includes(x)&&stars.includes(y)||x===y&&x===(w-1)/2)
    base[i]='cell '+(sq?(x+y)%2?'dark':'light':xq?'':'well')+(store?' store':'')
+   if(star&&s.players>2){
+     const camp=Engine.starCamp(i)
+     if(camp)base[i]+=' camp'+camp
+   }
    flags[i]=0;values[i]=v
    cells+='<button data-pos="'+i+'" aria-label="'+label(i,v)+'" style="width:'+100/W+'%;left:'+100*(x*ax+dx)/W+'%;top:'+100*((store?.5:y)*ay+dx)/H+'%" class="'+base[i]+'">'+content(i,v)+'</button>'
  }
@@ -71,6 +75,7 @@ function drawBoard(el,s,pick,sel=-1,targets=[],flip=false,dead=[],mark=-1){
  function update(next,callback,selected,hints,marked,hint){
   if(finger)clear(false)
   state=next;choose=callback
+  if(star&&next.players>2)surface.dataset.turn=next.t
   const allowed=hints.length?new Set(hints):null,removed=marked.length?new Set(marked):null
   // motion() raises a moving piece temporarily. Do not carry the stacking
   // order or its animations into a subsequent turn or undo.
@@ -163,7 +168,7 @@ function drawBoard(el,s,pick,sel=-1,targets=[],flip=false,dead=[],mark=-1){
  surface.onpointermove=e=>{
   if(down===null||e.pointerId!==finger.id)return
   const x=e.clientX-finger.x,y=e.clientY-finger.y
-  const canTake=screen==='game'?!replay&&!bot()&&!rec.result&&!moving&&state.b[down]*state.t>0:choose.canDrag?.(down)
+  const canTake=screen==='game'?!replay&&!bot()&&!rec.result&&!moving&&(k==='star'?state.b[down]===state.t:state.b[down]*state.t>0):choose.canDrag?.(down)
   if(!carry&&movable&&canTake&&Math.hypot(x,y)>3){
     const el=finger.t.querySelector('.piece')
     const moves=screen==='game'?legalMoves(state):choose.routes||[]

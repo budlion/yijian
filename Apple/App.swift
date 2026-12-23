@@ -2,7 +2,7 @@ import SwiftUI
 import WebKit
 @main struct Yijian: App {
     var body: some Scene {
-        WindowGroup("弈间") {
+        WindowGroup("Yijian") {
             Table()
             #if os(macOS)
                 .overlay(alignment: .top) {

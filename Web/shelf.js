@@ -54,13 +54,42 @@ function gameHeader(back,withTools){
     kind!=='go'?'<button onclick="browse(kind,1,true)">'+shelfIcon('study')+'研习</button>':''
  return `<header>${back}<h2 data-length="${names[kind].length}">${names[kind]}</h2><div class="manual">${withTools?see:''}<button onclick="info()">${shelfIcon('learn')}规则</button></div></header>`
 }
+const playerCount=n=>n+' 人'
+function playerPicker(value,library=false){
+ const options=library?[0,2,3,4,6]:[2,3,4,6]
+ return `<div class="playerPicker" role="group" aria-label="对局人数">
+   ${library?'':'<span>人数</span>'}
+   <div class="seatTrack">${options.map(n=>`<button type="button" data-players="${n}" aria-label="${n?playerCount(n):'全部'}" aria-pressed="${value===n}" onclick="choosePlayers(${n},${library})">${n||'全部'}</button>`).join('')}</div>
+ </div>`
+}
+function choosePlayers(n,library){
+ if(library)filterPlayers=n
+ else{
+   if(pref().players===n)return
+   const p=pref()
+   p.players=n
+   if(!Engine.starOrder(n).includes(p.seat))p.seat=1
+   persist()
+ }
+ home(true)
+ const picked=$('.playerPicker [aria-pressed=true]')
+ picked?.focus({preventScroll:true})
+ if(!library&&!motionOff())document.querySelectorAll('.previewBeads i').forEach((node,i)=>
+   node.animate([{opacity:.3,transform:'translateY(-12%) scale(.88)'},{opacity:1,transform:'none'}],
+   {duration:245,delay:i*32,easing:'cubic-bezier(.22,.76,.25,1)',fill:'backwards'}))
+}
+function starLobby(p){
+ const order=Engine.starOrder(p.players)
+ return `<div class="previewBeads" data-count="${order.length}" aria-hidden="true">${order.map(t=>`<i data-marble="${t}"></i>`).join('')}</div>${playerPicker(p.players)}`
+}
 function railButtons(p){
+ if(kind==='star'&&p.mode&&p.players>2)return `<div class="rail orderLine"><span>顺时针</span>${Engine.starOrder(p.players).map(t=>`<i data-marble="${t}" aria-label="${sideName(t)}"></i>`).join('')}</div>`
  const key=p.mode?'face':'level',labels=p.mode?['并肩','对坐']:['入门','常规','挑战']
  return `<div class="row rail" data-pref="${key}" style="--stops:${labels.length};--at:${p[key]}">${choices(key,labels)}<i class="peg" aria-hidden="true"></i></div>`
 }
 function attachBead(){
  const row=$('.rail')
- if(!row)return
+ if(!row?.dataset.pref)return
  const key=row.dataset.pref,buttons=Array.from(row.querySelectorAll('button')),stops=buttons.length
  let press
  function release(){
@@ -108,12 +137,14 @@ function attachBead(){
  }
 }
 function optionField(id,values,labels){
- const title=id==='time'?'时限':'执方',value=pref()[id]
- const indicator=id==='side'?'stone':'time'
+ const title=id==='time'?'时限':id==='seat'?'我的颜色':'执方',value=pref()[id]
+ const indicator=id==='time'?'time':'stone'
  return `<label class="choice">${shelfIcon(indicator)}<span aria-hidden="true">${labels[values.indexOf(value)]}</span>${shelfIcon('down')}
  <select aria-label="${title}" onchange="this.parentElement.querySelector('span').textContent=this.selectedOptions[0].dataset.label;change('${id}',+this.value)">${values.map((v,i)=>`<option data-label="${labels[i]}" value="${v}" ${value===v?'selected':''}>${labels[i]}</option>`).join('')}</select></label>`
 }
 function setupOptions(p){
  if(kind==='go')return goOptions(p)
- return (p.mode?'':optionField('side',[0,1,2],['执先','执后','随机']))+optionField('time',[0,5,15,30],['不限时','5 分钟','15 分钟','30 分钟'])
+ const seats=kind==='star'&&p.players>2?Engine.starOrder(p.players):null
+ const side=p.mode?'':seats?optionField('seat',seats,seats.map(t=>Engine.starColors[t])):optionField('side',[0,1,2],['执先','执后','随机'])
+ return side+optionField('time',[0,5,15,30],['不限时','5 分钟','15 分钟','30 分钟'])
 }

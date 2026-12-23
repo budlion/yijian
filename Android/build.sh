@@ -6,7 +6,7 @@ platform="$ANDROID_HOME/platforms/android-36/android.jar"
 dest="${1:?specify empty build directory}"
 mkdir -p "$dest/classes"
 "$bt/aapt2" compile --dir res -o "$dest/res.zip"
-"$bt/aapt2" link -o "$dest/base.apk" --manifest AndroidManifest.xml -I "$platform" -A ../Web --version-code 14 --version-name 0.6.3 "$dest/res.zip"
+"$bt/aapt2" link -o "$dest/base.apk" --manifest AndroidManifest.xml -I "$platform" -A ../Web --version-code 15 --version-name 0.6.4 "$dest/res.zip"
 javac -source 8 -target 8 -bootclasspath "$platform:$bt/core-lambda-stubs.jar" -d "$dest/classes" BoardActivity.java
 "$bt/d8" --lib "$platform" --min-api 26 --output "$dest" "$dest/classes/studio/yijian/offline/"*.class
 (cd "$dest"; zip -q base.apk classes.dex)

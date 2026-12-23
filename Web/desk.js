@@ -100,7 +100,7 @@ function overtime(i){
  return kind==='go'&&rec.time>0&&rec.seconds>0&&rec.clock[i]>=rec.time*60000
 }
 function spend(dt){
- const i=current().t===1?0:1
+ const i=clockIndex(current())
  rec.clock[i]+=dt
  if(!rec.time||rec.clock[i]<rec.time*60000)return
  if(overtime(i)){

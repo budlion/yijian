@@ -1,4 +1,9 @@
 const english={
+ "对局人数":"Player count", "人数":"Players", "全部":"All", "我的颜色":"My color",
+ "同机对弈":"Pass & play", "同机":"Local", "人机":"AI", "顺时针":"Clockwise", "我方":"You",
+ "珊瑚方":"Coral","珊瑚":"Coral","紫藤方":"Lilac","紫藤":"Lilac","靛青方":"Indigo","靛青":"Indigo",
+ "思考中":" thinking…",
+
  "字体": "Typography",
  "新开局": "New",
  "接着练": "Next",
@@ -36,7 +41,7 @@ const english={
  "黑先。横、竖或斜向连成五子即胜。自由规则，无禁手，长连也算胜。": "Black starts. Make five or more in a row horizontally, vertically or diagonally. No forbidden moves.",
  "红先。马走日，相走田，炮隔子吃。将帅不可照面。将死或困毙获胜，单方长将判负，其他三次重复或连续 120 步无吃子判和。": "Red starts. Horses move in an L and elephants move two points diagonally. Cannons jump one piece to capture. Generals may never face each other directly. Mate or stalemate wins. Perpetual check loses. Other threefold repetitions or 120 moves without a capture draw.",
  "白先。将死对方国王获胜。支持王车易位、吃过路兵和升变。逼和、子力不足、三次重复或五十回合规则自动判和。": "White starts. Checkmate wins. Castling, en passant and promotion are allowed. Stalemate, insufficient material, threefold repetition and the fifty-move rule draw automatically.",
- "琥珀方先行。相邻走一步或越过相邻棋子到对称空位，可连续跳跃。选择棋子后直接点最终落点。先占满对面营地获胜，对方滞留的起始子按占位计算。": "Amber starts. Step to a neighbor or hop over an adjacent marble to the empty hole beyond. Chain hops by selecting the final hole. Fill the opposite camp first. Opposing marbles still in that camp count as occupied.",
+ "琥珀方先行，按顺时针轮流走棋。每人十颗棋珠，目标是正对面的营地。可相邻移动一步，或跳过任意颜色的相邻棋珠，连续跳时直接选终点。率先占满目标营地者获胜，对方留在原营地的棋珠计作已占位。": "Amber starts. Play clockwise with ten marbles each. Step into an adjacent hole or jump over a marble of any color. For a chain of jumps, select the final hole. Fill the opposite camp first to win. Pieces still in their original camp count toward a full camp.",
  "黑先。在空格放下一子，横竖斜线夹住的对手棋子都会翻面。必须翻子，无棋可下自动跳过，终局子多者胜。": "Black starts. Trap enemy discs between yours horizontally, vertically or diagonally to flip them. You must flip at least one. Turns with no legal move pass automatically. Most discs wins.",
  "下方先。选己方一穴，逆时针逐穴播种，跳过对方仓。最后一颗进己方仓可再走，落在己方空穴可收走对面非空穴和末子。任一边清空后收余子，比仓内总数。": "Bottom starts. Sow counterclockwise from one of your pits, skipping the other store. Finish in your store for another turn. Finish in an empty pit on your side to capture the last seed and those opposite if that pit holds seeds. When one side empties, collect remaining seeds. Most seeds wins.",
  "深色方先行。沿深格向前斜走，跳过对方即可吃子。有吃必吃，连续跳吃请点最终落点。到达底线升王，王可向后走吃。对方无棋可走即胜。": "Dark starts. Move diagonally forward on dark squares. Captures are mandatory. Choose the final landing square for multiple jumps. Reach the far edge to crown a king that can also move and jump backward. Win by leaving your opponent no legal move.",
@@ -394,7 +399,7 @@ const originals=new WeakMap()
 function translateText(s){
  if(!/[一-鿿]/.test(s))return s
  if(Object.hasOwn(english,s))return english[s]
- return s.replace(/，/g,', ').replace(/＋/g,'+').replace(/(黑|白)胜 (\d+)/g,'$1胜 by $2').replace(/第\s*(\d+)\s*手/g,'Move $1').replace(/(\d+)列(\d+)行/g,'Column $1, row $2').replace(vocabulary,m=>english[m]).replace(/　+/g,'  ').replace(/ +/g,' ').replace(/\b1 moves\b/g,'1 move')
+ return s.replace(/([2346]) 人/g,'$1 players').replace(/，/g,', ').replace(/＋/g,'+').replace(/(黑|白)胜 (\d+)/g,'$1胜 by $2').replace(/第\s*(\d+)\s*手/g,'Move $1').replace(/(\d+)列(\d+)行/g,'Column $1, row $2').replace(vocabulary,m=>english[m]).replace(/　+/g,'  ').replace(/ +/g,' ').replace(/\b1 moves\b/g,'1 move')
 }
 function localize(node){
  if(node.nodeType===3){

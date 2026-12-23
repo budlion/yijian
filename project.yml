@@ -8,9 +8,9 @@ settings:
   PRODUCT_BUNDLE_IDENTIFIER: studio.yijian.offline
   PRODUCT_NAME: 弈间
   SWIFT_VERSION: "5.0"
-  MARKETING_VERSION: 0.6.3
-  CURRENT_PROJECT_VERSION: 14
-  INFOPLIST_KEY_CFBundleDisplayName: 弈间
+  MARKETING_VERSION: 0.6.4
+  CURRENT_PROJECT_VERSION: 15
+  INFOPLIST_KEY_CFBundleDisplayName: Yijian
   INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
 targets:
   YijianMac:

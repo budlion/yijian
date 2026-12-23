@@ -7,6 +7,10 @@
  window.addEventListener('error',e=>errors.push(e.message+' '+e.lineno))
  try{
    check(document.documentElement.dataset.face==='plain','fresh install')
+   await settle()
+   const embedded=()=>[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family)
+   const shelfFonts=embedded()
+   check(shelfFonts.every(name=>name==='Script'),'only the English wordmark should load a font on the shelf')
    db.lang='zh';applyLanguage()
    db.audio=false;db.still=true;db.crystalView=true;kind='chess'
    start({...pref(),mode:1,time:15})
@@ -26,7 +30,10 @@
      return widths[0]
    }
    await settle()
-   check(![...document.fonts].some(f=>f.status==='loaded'),'unexpected web font on fresh board')
+   check(embedded().every(name=>shelfFonts.includes(name)),'unexpected web font on fresh board')
+   for(const node of document.querySelectorAll('#matchPanel h2,#matchPanel h3,#matchPanel b,#matchPanel button')){
+     check(!/Script|Folio|Ink|Carving|Brush|Chisel/.test(getComputedStyle(node).fontFamily),'non-system default board font')
+   }
    ok.push('default board uses installed fonts only')
    for(const lang of ['zh','en','zh']){
      if(db.lang!==lang){settings();switchLanguage();modal.close()}

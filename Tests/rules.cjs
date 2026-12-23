@@ -40,3 +40,41 @@ for(const to of [1,0,9,-1,-1]) game=Engine.play(game,{from:-1,to})
 assert.equal(game.b[0],0)
 assert.ok(game.counting)
 console.log('OK endings')
+
+// An old record has no player count and must keep the original +1/-1 camps.
+assert.equal(Engine.init('star',19).players,2)
+const orders=[[1,-1],[1,2,3],[1,2,-1,-2],[1,-3,2,-1,3,-2]]
+for(const order of orders){
+  const count=order.length
+  let s=Engine.init('star',19,count)
+  assert.equal(s.b.filter(v=>v!==null).length,121)
+  assert.equal(s.b.filter(Boolean).length,10*count)
+  for(const t of order)assert.equal(s.b.filter(v=>v===t).length,10)
+  for(let n=0;n<3*count;n++){
+    assert.equal(s.t,order[n%count])
+    const other=Engine.moves({...s,t:order[(n+1)%count]})[0]
+    assert.strictEqual(Engine.play(s,other),s,'foreign marble')
+    const m=Engine.ai(s,Math.floor(n/count))
+    assert.equal(s.b[m.from],s.t)
+    const next=Engine.play(s,m)
+    assert.equal(next.ply,s.ply+1)
+    assert.equal(next.b[m.to],s.t)
+    assert.equal(next.b.filter(Boolean).length,count*10)
+    s=next
+  }
+  // Move the tenth marble into the opposite point for every supported color.
+  for(const t of order){
+    const win=Engine.init('star',19,count)
+    win.t=t
+    win.b=win.b.map((v,i)=>v===null?null:Engine.starCamp(i)===-t?t:0)
+    const exit=Engine.moves(win).find(m=>Engine.starCamp(m.to)!==-t)
+    win.b[exit.from]=0
+    win.b[exit.to]=t
+    const last={from:exit.to,to:exit.from}
+    const end=Engine.play(win,last)
+    assert.equal(end.result,Engine.starColors[t]+'方胜 · 入营')
+    assert.equal(Engine.ai(end),null)
+    assert.equal(Engine.moves(end).length,0)
+  }
+  console.log('OK Chinese Checkers',count,'players, turns, opponents and finish')
+}

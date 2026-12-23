@@ -8,9 +8,18 @@
   const position = (b,t) => key(b)+t
   const deltas = [-2,2,-26,-24,24,26]
   const starCells = [1,2,3,4,13,12,11,10,9,10,11,12,13,4,3,2,1]
-  const target = (i,t) => t===1 ? i<100 : i>=325
-  const rank = i => floor(i/25)
-  function init(kind,n) {
+  // Each opposite pair shares one of the three axes of the triangular grid.
+  // Positive distance points home. The four outer rows form a camp of ten.
+  const starOrders={2:[1,-1],3:[1,2,3],4:[1,2,-1,-2],6:[1,-3,2,-1,3,-2]}
+  const starColors={1:'琥珀','-1':'雾蓝',2:'青碧','-2':'紫藤',3:'珊瑚','-3':'靛青'}
+  const starOrder=n=>starOrders[Number(n)]||starOrders[2]
+  function depth(i,t){
+    const x=i%25-12,y=floor(i/25)-8
+    return Math.sign(t)*(abs(t)===1?y:abs(t)===2?-(x+y)/2:(x-y)/2)
+  }
+  const starCamp=i=>starOrders[6].find(t=>depth(i,t)>4)
+  const goal=(i,t)=>depth(i,t)<-4
+  function init(kind,n,players=2) {
     const w = kind==='star' ? 25 : kind==='xq' ? 9 : kind==='five' ? 15 : Number(n)||19
     const h = kind==='star' ? 17 : kind==='xq' ? 10 : w
     const b = Array(w*h).fill(0)
@@ -22,9 +31,14 @@
       s.history=[key(b)]
       s.captures={'1':0,'-1':0}
     } else if(kind==='star'){
+      const seats=starOrder(players)
+      s.players=seats.length
       b.fill(null)
       starCells.forEach((size,y)=>{
-        for(let x=13-size;x<=11+size;x+=2) b[25*y+x]=y<4?-1:y>12?1:0
+        for(let x=13-size;x<=11+size;x+=2){
+          const i=25*y+x,owner=starCamp(i)
+          b[i]=seats.includes(owner)?owner:0
+        }
       })
       s.history=[position(b,1)]
     } else if(kind==='xq'){
@@ -259,36 +273,50 @@
   }
   function starWin(b,t){
     let inside=0
-    for(let i=0;i<b.length;i++)if(target(i,t)&&b[i]!==null){
-      if(!b[i])return false
+    for(let i=0;i<b.length;i++)if(b[i]!==null&&goal(i,t)){
       if(b[i]===t)inside++
+      else if(b[i]!==-t)return false
     }
     return inside>0
+  }
+  function nextStar(b,t,players){
+    const seats=starOrder(players),idx=seats.indexOf(t)
+    for(let step=1;step<seats.length;step++){
+      const next=seats[(idx+step)%seats.length]
+      if(starMoves(b,next).length)return next
+    }
+    return null
   }
   function starAI(s,level){
     const {b,t}=s,list=starMoves(b,t)
     let best=-Infinity,move
-    const cost=i=>Math.max(abs(i%25-12),t===1?rank(i):16-rank(i))
+    // Rotate the same scoring function into each player's frame.
+    const lateral=i=>{
+      const x=i%25-12,y=floor(i/25)-8
+      return abs(abs(t)===1?x:abs(t)===2?(x-3*y)/2:(x+3*y)/2)
+    }
+    const cost=i=>Math.max(lateral(i),8+depth(i,t))
+    const advance=(m,seat)=>depth(m.from,seat)-depth(m.to,seat)
+    const order=starOrder(s.players),replySeat=order[(order.indexOf(t)+1)%order.length]
     for(const m of list){
       const {from,to}=m
       const next=shifted(b,m)
-      if(starWin(next,t))return m
-      let v=(rank(from)-rank(to))*t*5+(abs(from%25-12)-abs(to%25-12))*.8
+      if(goal(to,t)&&starWin(next,t))return m
+      let v=advance(m,t)*5+(lateral(from)-lateral(to))*.8
       v+=Math.random()*[19,5,1][level]
       if(level>0)v+=(cost(from)**2-cost(to)**2)*.16
       if(level===2){
-        const reply=starMoves(next,-t)
         let danger=0
-        for(const r of reply){
-          if(target(r.to,-t)&&starWin(shifted(next,r),-t)){danger=999;break}
-          danger=Math.max(danger,(rank(r.to)-rank(r.from))*t)
+        for(const r of starMoves(next,replySeat)){
+          if(goal(r.to,replySeat)&&starWin(shifted(next,r),replySeat)){danger=999;break}
+          danger=Math.max(danger,advance(r,replySeat))
         }
         v-=danger*2
         let forward=0
-        for(const r of starMoves(next,t))forward=Math.max(forward,(rank(r.from)-rank(r.to))*t)
+        for(const r of starMoves(next,t))forward=Math.max(forward,advance(r,t))
         v+=forward*2
       }
-      if(s.history.includes(position(next,-t)))v-=100
+      if(s.history.includes(position(next,replySeat)))v-=100
       if(v>best){best=v;move=m}
     }
     return move
@@ -474,7 +502,9 @@
       if(!legal)return s
       next.last=legal
       next.b=shifted(b,m)
-      next.history=s.history.concat(position(next.b,-t))
+      const following=kind==='star'?nextStar(next.b,t,s.players):-t
+      next.t=following??t
+      next.history=s.history.concat(position(next.b,next.t))
       if(kind==='xq'){
         next.check=check(next.b,-t)
         next.checks=s.checks.concat(next.check?t:0)
@@ -482,8 +512,9 @@
         if(!xMoves(next.b,-t).length)next.result=(t===1?'红胜':'黑胜')+(next.check?' · 将死':' · 困毙')
         else next.result=repeated(next)||(next.quiet>=120?'和棋 · 六十回合无吃子':'')
       } else {
-        if(starWin(next.b,t))next.result=(t===1?'下方胜':'上方胜')+' · 入营'
-        else if(!starMoves(next.b,-t).length)next.result=(t===1?'下方胜':'上方胜')+' · 对方无路可走'
+        const winner=starColors[t]+'方胜'
+        if(starWin(next.b,t))next.result=winner+' · 入营'
+        else if(!following)next.result=winner+' · 对方无路可走'
         else next.result=repeated(next)
       }
     }
@@ -493,5 +524,5 @@
     if(s.result||s.counting)return null
     return ({five:fiveAI,go:goAI,star:starAI,xq:xAI})[s.kind](s,level)
   }
-  window.Engine={init,moves,play,ai,score,group}
+  window.Engine={init,moves,play,ai,score,group,starOrder,starCamp,starColors}
 })()

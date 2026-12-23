@@ -79,12 +79,15 @@ function syncMini(){
  if(!pair)return
  if(!compactPanel||replay||rec.result||current().counting){pair.hidden=true;return}
  pair.hidden=false
- for(const [i,node] of [...pair.children].entries()){
+ const seats=seatsOf(rec),turn=seats.indexOf(moving?.player??current().t)
+ for(const [slot,node] of [...pair.children].entries()){
+   const i=seats.length>2?(turn+slot)%seats.length:slot
+   if(seats.length>2&&node.dataset.marble!==String(seats[i]))node.dataset.marble=seats[i]
    const text=$('#c'+i)?.textContent||''
    const active=$('#c'+i)?.parentNode.classList.contains('turn')
    if(node.textContent!==text)node.textContent=text
    if(node.classList.contains('turn')!==active)node.classList.toggle('turn',active)
-   const name=sideName(i?-1:1)+' '+text
+   const name=sideName(seats[i])+' '+text
    if(node.getAttribute('data-name')!==name){
      node.dataset.name=name;node.setAttribute('aria-label',name)
    }
@@ -110,9 +113,15 @@ function notationPanel(){
  ${rows?`<ol class="${pair?'paired':''}">${rows}</ol>`:`<div class="opening">${sample(kind)}<p>${firstHint()}</p></div>`}</section>`
 }
 function matchContents(s,title,task,count){
- const points=[1,-1].map((t,i)=>`<span class="clock ${(task?.player??s.t)===t?'turn':''}" style="${rec.mode&&rec.face&&i?'transform:rotate(180deg)':''}"><span>${statusPair(s,t)}</span><b id="c${i}"></b></span>`).join('')
+ const seats=seatsOf(rec),multi=seats.length>2
+ const points=seats.map((t,i)=>{
+   const turn=(task?.player??s.t)===t
+   const seat=multi?`data-marble="${t}"`:''
+   const flip=!multi&&rec.mode&&rec.face&&i
+   return `<span class="clock ${turn?'turn':''}" ${seat} style="${flip?'transform:rotate(180deg)':''}"><span>${multi&&!rec.mode&&t===rec.user?'我方':statusPair(s,t)}</span><b id="c${i}"></b></span>`
+ }).join('')
  const sub=s.check?'将军':s.passed?'对方无子可落':s.again?'再播一次':s.passes===1?'停一手':''
- const mode=rec.mode?'同机双人':'人机对弈 · '+['入门','常规','挑战'][rec.level]
+ const mode=multi?playerCount(seats.length)+' · '+(rec.mode?'同机':'人机'):rec.mode?'同机双人':'人机对弈 · '+['入门','常规','挑战'][rec.level]
  const pre=rec.source&&db.books.some(r=>r.id===rec.source.id)?`<button class="parentGame" onclick="returnSource()">${ico('back')}返回原谱 · ${rec.source.at}</button>`:''
  const meta=`<div class="meta"><span>${pre||mode}</span><span>${sub?sub+' · ':''}第 ${cursor} 手</span></div>`
  const b=(icon,name,action,disabled=false)=>`<button onclick="${action}" ${disabled?'disabled':''}><i>${ico(icon)}</i>${name}</button>`
@@ -123,10 +132,10 @@ function matchContents(s,title,task,count){
    ${[['first','首手',0],['back','上一步',cursor-1],['forward','下一步',cursor+1],['last','末手',end]].map(([icon,label,to])=>`<button aria-label="${label}" onclick="seek(${to})" ${to<0||to>end||to===cursor?'disabled':''}>${ico(icon)}</button>`).join('')}</div>
    <div class="reviewActions">${!rec.result&&rec.moves.length===end?`<button onclick="backToPlay()">回到实战</button>`:''}<button onclick="branch()" ${s.result||s.counting?'disabled':''}>从此处练习</button></div>`
  }else if(task&&s.line)tools=''
- else if(rec.result)tools=`<div class="reviewActions"><button onclick="openReview(cursor)">复盘</button><button onclick="start()">再来一局</button></div>`
+ else if(rec.result)tools=`<div class="reviewActions"><button onclick="openReview(cursor)">复盘</button><button onclick="rematch()">再来一局</button></div>`
  else if(count)tools=`<div class="reviewActions"><button onclick="confirmScore()">确认数子</button><button onclick="resumeGo()">继续对弈</button></div>`
  else tools=`<div class="tools">${b('undo','悔棋','undo()',!cursor||(!rec.mode&&cursor===1&&states[0].t!==rec.user))}${b('hint','提示','hintMove()',bot())}${kind==='go'?b('pass','停一手','passTurn()',bot()):''}${b('first','回看','openReview()',!cursor)}</div>`
- return `${meta}<h2 aria-live="polite">${title}</h2><div class="row">${points}</div>
+ return `${meta}<h2 aria-live="polite">${title}</h2><div class="row${multi?' roster':''}" data-count="${seats.length}">${points}</div>
  ${kind==='go'?goStats(s):''}${count?`<p class="estimate">${Engine.score(s,dead)}</p>`:notationPanel()}
  <footer>${tools}</footer>`
 }

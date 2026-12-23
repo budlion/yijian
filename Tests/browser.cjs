@@ -27,6 +27,6 @@ async function scenario(browser, name) {
 ;(async()=>{
   const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
   try {
-    for(const name of ['type','interaction','tasks']) await scenario(browser,name)
+    for(const name of ['players','type','interaction','tasks']) await scenario(browser,name)
   } finally { await browser.close() }
 })().catch(error=>{console.error(error);process.exitCode=1})

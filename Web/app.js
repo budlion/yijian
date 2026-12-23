@@ -5,7 +5,7 @@ const rules={
  five:'黑先。横、竖或斜向连成五子即胜。自由规则，无禁手，长连也算胜。',
  xq:'红先。马走日，相走田，炮隔子吃。将帅不可照面。将死或困毙获胜，单方长将判负，其他三次重复或连续 120 步无吃子判和。',
  chess:'白先。将死对方国王获胜。支持王车易位、吃过路兵和升变。逼和、子力不足、三次重复或五十回合规则自动判和。',
- star:'琥珀方先行。相邻走一步或越过相邻棋子到对称空位，可连续跳跃。选择棋子后直接点最终落点。先占满对面营地获胜，对方滞留的起始子按占位计算。',
+ star:'琥珀方先行，按顺时针轮流走棋。每人十颗棋珠，目标是正对面的营地。可相邻移动一步，或跳过任意颜色的相邻棋珠，连续跳时直接选终点。率先占满目标营地者获胜，对方留在原营地的棋珠计作已占位。',
  rev:'黑先。在空格放下一子，横竖斜线夹住的对手棋子都会翻面。必须翻子，无棋可下自动跳过，终局子多者胜。',
  kala:'下方先。选己方一穴，逆时针逐穴播种，跳过对方仓。最后一颗进己方仓可再走，落在己方空穴可收走对面非空穴和末子。任一边清空后收余子，比仓内总数。',
  draught:'深色方先行。沿深格向前斜走，跳过对方即可吃子。有吃必吃，连续跳吃请点最终落点。到达底线升王，王可向后走吃。对方无棋可走即胜。'}
@@ -17,6 +17,7 @@ const mobile=matchMedia('(max-width:760px),(orientation:portrait)')
 function load(key,def){try{return JSON.parse(localStorage.getItem('yj2'+key))??def}catch{return def}}
 function save(key,v){try{localStorage.setItem('yj2'+key,JSON.stringify(v))}catch{toast('未能保存，请检查设备空间')}}
 let db=load('data',{prefs:{},books:[],done:{},audio:true})
+if(!['zh','en'].includes(db.lang))db.lang='en'
 if(!db.goStandard){
  if(db.prefs.go)Object.assign(db.prefs.go,{size:19,handicap:0,komi:7.5,side:0})
  db.goStandard=true
@@ -71,14 +72,26 @@ function sample(k){
  let a=keys.indexOf(k)
  return `<div class="sample" style="--x:${a%2*100}%;--y:${Math.floor(a/2)*100/3}%"></div>`
 }
-const pref=()=>db.prefs[kind]??={mode:0,level:1,face:0,size:19,side:0,time:0}
+function pref(){
+ const p=db.prefs[kind]??={mode:0,level:1,face:0,size:19,side:0,time:0}
+ if(kind==='star'){
+   const seats=Engine.starOrder(p.players)
+   p.players=seats.length
+   if(!seats.includes(p.seat))p.seat=1
+ }
+ return p
+}
+const seatsOf=book=>Engine.starOrder(book.kind==='star'?book.players:2)
+const clockIndex=s=>s.kind==='star'?Engine.starOrder(s.players).indexOf(s.t):s.t===1?0:1
+let filterPlayers=0
 function home(open=false){
  if(screen==='game')persist()
  const wide=!mobile.matches,hasShelf=wide||!open
  const keep=hasShelf&&screen==='home'&&!!$('.shelf')
  route('home',keep)
  const p=pref()
- const books=db.books.filter(b=>b.kind===kind)
+ const books=db.books.filter(b=>b.kind===kind&&(kind!=='star'||
+   (tab===2?!filterPlayers||seatsOf(b).length===filterPlayers:seatsOf(b).length===p.players)))
  let back=wide?'':`<button aria-label="返回" onclick="home()">${ico('back')}</button>`
  const head=gameHeader(back,tab===0)
  let body
@@ -91,16 +104,16 @@ function home(open=false){
    const rows=books.map(r=>{
      const d=new Date(r.id)
      const day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('.')
-     return line(r.result||'继续对局','restore('+r.id+')',day+' · '+r.moves.length+' 手')
+     return line(r.result||'继续对局','restore('+r.id+')',day+(kind==='star'?' · '+playerCount(seatsOf(r).length):'')+' · '+r.moves.length+' 手')
    })
-   body=`<div class="page">${head}<section class="library"><h3>棋谱</h3>${rows.join('')||line('还没有棋谱','tab=0;home(true)','开始第一局')}</section></div>`
+   body=`<div class="page">${head}<section class="library"><h3>棋谱</h3>${kind==='star'?playerPicker(filterPlayers,true):''}${rows.join('')||line('还没有棋谱','newFromLibrary()','开始第一局')}</section></div>`
  }
  else {
  let unfinished=books.find(r=>!r.result&&r.moves.length)
- body=`<div class="panel"><div class="hero">${['chess','go','five'].includes(kind)?'<div class="art '+kind+'"></div>':sample(kind)}${head}</div>
+ body=`<div class="panel"><div class="hero">${kind==='star'?starLobby(p):['chess','go','five'].includes(kind)?'<div class="art '+kind+'"></div>':sample(kind)}${head}</div>
  <div class="setup"><div class="wide-notes">${head}<p>${rules[kind]}</p></div>${unfinished?resumeRow(unfinished):''}
  <div class="controlDeck">
-  <div class="fields"><div class="row modes" style="--mode:${p.mode}">${choices('mode',['人机对弈','同机双人'],true)}</div>
+  <div class="fields"><div class="row modes" style="--mode:${p.mode}">${choices('mode',['人机对弈',kind==='star'?'同机对弈':'同机双人'],true)}</div>
     ${railButtons(p)}</div>
   <div class="options">${setupOptions(p)}</div>
   <button class="primary" data-length="${unfinished?3:2}" onclick="start()"><span>${unfinished?'新开局':'开局'}</span></button>
@@ -116,6 +129,10 @@ function home(open=false){
    try{art.classList.add('studio');Model.show(art,'studio',1)}
    catch{Model.stop();art.classList.remove('studio')}
  }
+}
+function newFromLibrary(){
+ if(kind==='star'&&filterPlayers){pref().players=filterPlayers;persist()}
+ tab=0;home(true)
 }
 function info(){show(names[kind],'<p>'+rules[kind]+'</p>')}
 function choices(key,labels,text=false){return labels.map((name,i)=>`<button aria-pressed="${pref()[key]===i}" data-key="${key}" data-value="${i}" class="${text?'tab':'dial'} ${pref()[key]===i?'on':''}" onclick="change('${key}',${i})">${text?'':'<i></i>'}${name}</button>`).join('')}
@@ -189,7 +206,7 @@ function gallery(i=6,t=1){
  }catch{Model.stop();$('#table').innerText='当前设备无法打开 3D 视图'}
 }
 const engine=()=>kind==='chess'?Western:['rev','draught','kala'].includes(kind)?Extra:Engine
-const sideName=t=>({xq:['红','黑'],star:['琥珀','雾蓝'],chess:['白','黑'],kala:['下','上']}[kind]||['黑','白'])[t===1?0:1]+'方'
+const sideName=t=>kind==='star'?Engine.starColors[t]+'方':({xq:['红','黑'],chess:['白','黑'],kala:['下','上']}[kind]||['黑','白'])[t===1?0:1]+'方'
 let tick=0,animUntil=0,moving=null,demonstration=null
 function cancelMotion(){
  stopSequence(moving);stopSequence(demonstration);demonstration=null
@@ -197,6 +214,10 @@ function cancelMotion(){
 }
 // State and autosave advance on release. The opponent's clock and pending
 // selection start on visual landing. AI search can run during the flight.
+function turnTitle(){
+ const who=sideName(current().t)
+ return !bot()?who+'走棋':current().players>2?who+'思考中':'对手思考中'
+}
 function land(task){
  if(!task||task!==moving||task.position!==current())return
  cancelMotion()
@@ -204,9 +225,9 @@ function land(task){
  if(!replay&&db.haptic!==false)window.webkit?.messageHandlers?.impact?.postMessage('tap')
  if(rec.result||replay){if(rec.result&&kind==="five")game();return}
  const title=$('.playInfo h2')
- if(title)title.textContent=bot()?'对手思考中':sideName(current().t)+'走棋'
+ if(title)title.textContent=turnTitle()
  for(const [i,node] of document.querySelectorAll('.playInfo .clock').entries())
-   node.classList.toggle('turn',current().t===(i===0?1:-1))
+   node.classList.toggle('turn',clockIndex(current())===i)
  syncMini()
  if(task.choice>=0&&!modal.open&&!bot()&&legalMoves(current()).some(m=>m.from===task.choice)){
    selected=task.choice;mark=-1;game()
@@ -229,8 +250,15 @@ function bookID(){
 function start(options=pref()){
  compactPanel=false
  tap();
- rec={id:bookID(),kind,...options,moves:[],result:'',periods:[3,3],clock:[0,0],user:options.side===2?(Math.random()<.5?-1:1):options.side?-1:1}
+ const seats=seatsOf({kind,players:options.players})
+ const user=seats.length>2?(seats.includes(options.seat)?options.seat:1):
+   options.side===2?(Math.random()<.5?-1:1):options.side?-1:1
+ rec={id:bookID(),kind,...options,moves:[],result:'',periods:[3,3],clock:seats.map(()=>0),user}
  db.books.unshift(rec);persist();restore(rec.id)
+}
+function rematch(){
+ const {mode,face,level,size,handicap,komi,seconds,time,side,players,seat}=rec
+ start({mode,face,level,size,handicap,komi,seconds,time,side,players,seat})
 }
 function restore(id,review=false,at=null){
  const book=db.books.find(b=>b.id===id)
@@ -268,7 +296,7 @@ function cameraMenu(){
 function game(m=null){
  if(screen!=='game'||!$('.matchDesk')||three!==(!!$('#table canvas')||Model.waiting($('#table')))||main.dataset.kind!==kind)route('game')
  else {main.removeAttribute('aria-busy');version++;clearTimeout(aiTimer);AIRunner.cancel()}
- let s=current(),count=s.counting&&!rec.result,flip=rec.user===-1&&!rec.mode,who=bot()?'对手思考中':sideName(s.t)+'走棋'
+ let s=current(),count=s.counting&&!rec.result,flip=rec.user===-1&&!rec.mode&&!(s.players>2),who=turnTitle()
  if(demonstration||moving&&(m||moving.position!==s||rec.result||replay))cancelMotion()
  if(m?.to>=0&&!replay&&!db.still&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    moving={position:s,choice:-1,player:states[cursor-1]?.t,chime:three}
@@ -294,7 +322,7 @@ function game(m=null){
 function seek(i){if(i<0||i>=states.length)return;const m=i===cursor+1?rec.moves[cursor]:null;cursor=i;dead=i===states.length-1?rec.dead||[]:[];game(m)}
 function branch(){
  if(current().result||current().counting)return toast('请先回到终局之前')
- let next={...rec,source:{id:rec.id,at:cursor},turn:current().t,moves:rec.moves.slice(0,cursor),periods:[3,3],clock:[0,0],time:0,mode:0,user:current().t,id:bookID(),result:'',dead:[]}
+ let next={...rec,source:{id:rec.id,at:cursor},turn:current().t,moves:rec.moves.slice(0,cursor),periods:[3,3],clock:seatsOf(rec).map(()=>0),time:0,mode:0,seat:current().t,user:current().t,id:bookID(),result:'',dead:[]}
  db.books.unshift(next);persist();restore(next.id)
 }
 function menu(){
@@ -316,7 +344,7 @@ function pick(i,from=null,dragOrigin=null){
  let s=current(),v=s.b[i]
  if(moving){
    // Only preselect a friendly origin. Never auto-play a queued destination.
-   if(!bot()&&from==null&&v*s.t>0&&['chess','star','xq','draught'].includes(kind))
+   if(!bot()&&from==null&&(kind==='star'?v===s.t:v*s.t>0)&&['chess','star','xq','draught'].includes(kind))
      moving.choice=moving.choice===i?-1:i
    return
  }
@@ -347,7 +375,7 @@ function commit(m,auto=false){
  updateClock()
  if(rec.result)return
  let n=engine().play(current(),m);if(n===current())return
- const player=current().t===1?0:1
+ const player=clockIndex(current())
  if(overtime(player))rec.clock[player]=rec.time*60000
  if(kind==='go'){delete rec.resume;rec.dead=[]}
  states.push(n);cursor++;rec.moves.push(m);rec.turn=n.t;rec.result=n.result||'';selected=mark=-1;dead=[];persist();game(m)
@@ -387,7 +415,7 @@ function hintMove(){if(!bot())searchMove(true)}
 function think(){searchMove(false)}
 function clocks(){
  if(screen!=='game'||!$('#c0'))return
- for(let i=0;i<2;i++){
+ for(let i=0;i<rec.clock.length;i++){
  if(overtime(i)){
  const balance=rec.seconds*1000-(rec.clock[i]-rec.time*60000)
  const value=rec.periods[i]+' × '+Math.ceil(balance/1000)+'秒',node=$('#c'+i);if(node.dataset.tick!==value){node.dataset.tick=value;node.textContent=value}

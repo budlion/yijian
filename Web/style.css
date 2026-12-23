@@ -293,10 +293,10 @@ main:has(.orbit) .arena header,main:has(.exhibit) .arena header{padding-inline:1
 .surface.star:before{border-radius:7.6%}
 .star .well:before{inset:6%;background:linear-gradient(145deg,#ab6d3759,#be7b3728 55%,#fff6d82e);box-shadow:inset .04em .1em .17em #793e1b60,0 .04em .046em #fff6e5}
 .star .piece{width:86%;height:86%}
-.star .piece.plus,.kala .seeds i{
+.kala .seeds i{
  --crown:#f7d399;--body:#e9b464;--bounce:#fff4ce;--halo:#ffcc70;
 }
-.star .piece.minus,.kala .seeds i:nth-child(3n){
+.kala .seeds i:nth-child(3n){
  --crown:#d7dce3;--body:#abb0b8;--bounce:#fbfdff;--halo:#d6e5f1;
 }
 .surface.star .target:after,.kala .seeds i:nth-child(3n+1){
