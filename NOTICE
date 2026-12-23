@@ -1,0 +1,28 @@
+Yijian (弈间)
+Copyright 2026 The Yijian contributors
+https://github.com/budlion/yijian
+
+Yijian is licensed under the Apache License, Version 2.0 (see LICENSE).
+The following bundled components retain their own licenses and copyright
+notices. Paths are relative to the repository root.
+
+JavaScript libraries
+
+  Three.js (Web/three.min.js)
+    MIT, see Web/three.LICENSE
+
+  chess.js (Web/chess.min.js and the embedded copy in Web/ai-runner.js)
+    BSD-2-Clause, see Web/chess.LICENSE
+
+Font subsets, modified and renamed for Yijian (SIL Open Font License 1.1)
+
+  Zhi Mang Xing -> Yijian Brush (Web/Brush.ttf)
+    Web/ZhiMangXing-OFL.txt
+  ZCOOL XiaoWei -> Yijian Chisel (Web/Chisel.ttf)
+    Web/ZCOOLXiaoWei-OFL.txt
+  Zhuque Fangsong -> Yijian Carving (Web/Carving.ttf)
+    Web/zhuque-OFL.txt
+  LXGW WenKai -> Yijian Ink (Web/Ink.ttf)
+    Web/kai-OFL.txt
+  Newsreader -> Yijian Folio and Yijian Script (Web/Folio.ttf, Web/Script.ttf)
+    Web/news-OFL.txt

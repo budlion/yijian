@@ -1,8 +1,33 @@
-# 弈间 0.6.3 · 本地试玩
+# 弈间 · Yijian
 
 [![Verify](https://github.com/budlion/yijian/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/budlion/yijian/actions/workflows/verify.yml)
+[Apache-2.0](LICENSE)
 
-弈间支持围棋、五子棋、中国象棋、国际象棋、跳棋、黑白棋、播棋和西洋跳棋。可离线与电脑对局、同机双人对战或进入研习。iPad 和 macOS 优先。棋谱仅存在相应应用或浏览器本机，不同步。未发布。
+弈间是一款优先为 iPad 和 Mac 设计的中英文离线棋类游戏，也支持 iPhone、Android 和桌面浏览器。你可以与电脑对弈、与朋友在同一台设备上轮流落子，或在研习中解题。棋谱保存在本机。
+
+目前提供围棋、五子棋、中国象棋、国际象棋、跳棋、黑白棋、播棋和西洋跳棋。
+
+## 快速开始
+
+```sh
+git clone https://github.com/budlion/yijian.git
+cd yijian
+python3 -m http.server 8000 --bind 127.0.0.1 --directory Web
+```
+
+用浏览器打开 [本地棋桌](http://127.0.0.1:8000/)。也可以直接打开 `Web/index.html`。试玩无需安装 npm 依赖。
+
+- **Mac** 用 Xcode 打开 `Yijian.xcodeproj`，选择 `YijianMac`，在 macOS 13 或更高版本运行。
+- **iPad 和 iPhone** 选择 `YijianPad` 和 iOS 16 或更高版本的设备。真机调试请配置自己的开发团队和 Bundle ID。
+- **Android** 按下方构建步骤生成 `Yijian-debug.apk`。设备需配备支持 Web Audio 和 WebGL 的新版系统 WebView。
+
+棋规、3D 渲染、音效和交互都在 `Web/` 中。Apple 端通过 WKWebView 加载本地资源，Android 端使用 WebView。
+
+## 开源许可
+
+弈间的原创代码和资源采用 [Apache License 2.0](LICENSE)。随附的 [Three.js](Web/three.LICENSE) 和 [chess.js](Web/chess.LICENSE) 分别沿用 MIT 和 BSD-2-Clause 许可，字体子集沿用 SIL Open Font License 1.1。完整清单见 [NOTICE](NOTICE)。
+
+分发源码或构建产物时，请一并保留 `LICENSE`、`NOTICE` 和相关第三方许可文件。
 
 ## 自动验证
 
@@ -23,7 +48,7 @@ bash Android/build.sh "$dest"
 python3 Tests/check-package.py "$dest/Yijian-debug.apk"
 ```
 
-流程使用只读仓库权限，Apple 构建跳过签名，Android 每次在临时目录生成测试密钥。流程不上传安装包、签名材料或棋谱，也不触发发布。浏览器测试使用软件渲染，原生触感、音频同步与高刷新率表现需真机复核。下方各版本记录中的截图、对照页和试玩包随本地交付提供。
+流程使用只读仓库权限，Apple 构建跳过签名，Android 每次在临时目录生成测试密钥。流程不上传安装包、签名材料或棋谱，也不触发发布。浏览器测试使用软件渲染，原生触感、音频同步与高刷新率表现需真机复核。下方版本记录中提到的本地截图、对照页和试玩包未包含在源码仓库中。
 
 ## 0.6.3 苹方与实战读数
 
@@ -114,13 +139,6 @@ Mac 顶栏使用浅色半透明木纹。支持 21∶9 和 32∶9 三栏布局。
 围棋首次升级默认 19 路，旧棋谱仍保留原始棋盘。点击开局页的路数或时间更改 9、13、19 路、2 至 9 颗固定让子、贴目、限时与读秒。每方可用 3 次 10、30 或 60 秒读秒。让子局白先，执黑白由开局选项控制。人机对弈为本地启发式搜索，不提供等级分。
 
 围棋以中国数子方式计算，采用全局同形禁着。对局菜单可切换坐标与手数、查看和复制整局 SGF 主线。连续两次停一手后，点选整块死子，棋盘以黑白小方块显示空点归属。提子不重复计分，最终按双方子空总数差及贴目显示胜负。遇到双活或死活争议，请双方核对标记或继续落子。复盘可回看数子图。无自动死活裁决。
-
-## 入口
-
-- Mac 解压 Yijian-Mac.zip，打开弈间。支持 macOS 13 以上的 Intel 和 Apple 芯片。本地临时签名，未公证。
-- iPad 与 iPhone 用 Xcode 打开 Yijian.xcodeproj，选择 YijianPad，选择自己的开发团队与设备，按需更换 Bundle ID 后运行。支持 iOS 16 以上。模拟器压缩包解压后仅用于匹配的模拟器，不可直接装到 iPad。Mac 对应 YijianMac。
-- Android 使用 Yijian-debug.apk，需支持现代 CSS、Web Audio 和 WebGL 的新版系统 WebView。仅作本地测试。重新打包时指定 JAVA_HOME、ANDROID_HOME，使用 JDK 21、Android 平台 36 和构建工具 35.0.0，执行 bash Android/build.sh /绝对路径/临时构建目录。测试签名放在该目录中。
-- 桌面浏览器可直接打开 Web/index.html。所有脚本、图像和声音都在本地。Web 目录内附 Three.js 和 chess.js 的许可。原生外壳加载本地页面，棋规、互动、3D 和音效共享。Apple 端使用 WKWebView，Android 端使用 WebView。
 
 ## 操作
 
